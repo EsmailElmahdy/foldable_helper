@@ -1,3 +1,9 @@
+## 1.0.6
+
+* **FIX:** `isVerticalHinge` (and the hinge/occlusion bounds) could still report the pre-rotation
+  value for one event right after rotating — `emit()` now forces `updateConstraints()` before
+  reading the cached reserved regions, instead of a bounds-change emit racing ahead of it.
+
 ## 1.0.5
 
 * **FIX:** Occlusion coordinates now converted from window to Flutter view coordinate space

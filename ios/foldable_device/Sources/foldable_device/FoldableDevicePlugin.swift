@@ -102,6 +102,12 @@ public class FoldableDevicePlugin: NSObject, FlutterPlugin, FlutterStreamHandler
 
   private func emit() {
     guard let window else { return }
+    // Bounds changes (e.g. rotation) fire this before UIKit's own
+    // updateConstraints() pass refreshes regionObserver's cached regions, so
+    // reading them unforced here would convert/report stale, pre-rotation
+    // frames. Force the pass now so the regions match the current bounds.
+    regionObserver?.setNeedsUpdateConstraints()
+    regionObserver?.updateConstraintsIfNeeded()
     // Flutter's coordinate system follows the root view controller's view,
     // which rotates with the device. The observer sits in the window, which
     // does NOT rotate. Convert region frames from window coords → Flutter coords.
